@@ -36,19 +36,21 @@ If you plan to register an account for a brand new number, please skip over to _
 
 ### iOS
 
-Recent WhatsApp versions will generate a random password on the server-side. For a short (and yet unknown) period of time, WhatsApp will store this password on your mobile. If this period is exceeded, your password will only be stored in an encrypted format. 
+Recent WhatsApp versions will generate a random password on the server-side. For a short (and yet unknown) period of time, WhatsApp will store this password on your mobile. If this period is exceeded, your password will only be stored in an encrypted format.
 
-As for iOS users, the encrypted file is located here: `/var/mobile/Applications/{WhatsAppID}/Library/pw.dat`. As of now (December 2013), there is no known method on how to decrypt this file to retrieve your password.
+As for iOS users, the encrypted file is located at `/var/mobile/Applications/{WhatsAppID}/Library/pw.dat`. As of now (December 2013), there is no known method on how to decrypt this file to retrieve your password.
 
 Instead, iOS users will need to re-register their mobile's account from their desktop (see _Mobile and Pidgin_), wait at least 30 minutes and then open up WhatsApp on your mobile. WhatsApp will then ask you to re-register your account for your mobile. Doing this will populate the database located at `/var/mobile/Applications/{WhatsAppID}/Library/Caches/net.whatsapp.WhatsApp/Cache.db` and contain your password in plain text for a short period of time.
 
-If you're not sure about what your mobile's {WhatsAppId} is, you can use iFile on your iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile also comes with a database viewer that allows you to view `Cache.db` directly from your mobile if jailbroken.
+If you're not sure about what your mobile's {WhatsAppId} is, you can use iFile on your jailbroken iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile is also capable of viewing SQLite databases, but the contents that iFile displays do not match the database file's actual contents (JSON data doesn't seem to be working in iFile yet). To view the database file's contents, you can use [SQLiteStudio](http://sqlitestudio.pl/).
 
-In order to retrieve your password from this database, view the table `cfurl_cache_receiver_data` and look at the last line of the file. You should see an entry that looks something like this:
+You should as well make sure that you do not only copy `Cache.db` to your local machine, but also any other file that starts with this String (e.g. `Cache.db-shm` or `Cache.db-wal`), since these are complementary to `Cache.db` and will automatically be recognized and read by SQLiteStudio.
+
+In order to retrieve your password from this database, view the table `cfurl_cache_receiver_data` and look for a line whose contents look similar to the following:
 
 {"status":"ok","login":"000000000","pw":"[this-garbage-is-your-password]","type":"existing","expiration":4444444444.0,"kind":"paid","price":"0,89 \u20ac","cost":"0.89","currency":"EUR","price_expiration":1365571100}
 
-You can easily grab your password from this entry and use it for your desktop client (such as Pidgin). Make sure to backup your password since it is only available for an unknown period of time.
+You can easily grab your password from this entry and use it for your desktop client (such as Pidgin). Make sure to backup your password since it seems to be available for only an unknown period of time.
 
 ### Android
 
