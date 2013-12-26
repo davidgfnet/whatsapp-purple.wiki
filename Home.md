@@ -40,7 +40,7 @@ Recent WhatsApp versions will generate a random password on the server-side. For
 
 As for iOS users, the encrypted file is located at `/var/mobile/Applications/{WhatsAppID}/Library/pw.dat`. As of now (December 2013), there is no known method on how to decrypt this file to retrieve your password.
 
-Instead, iOS users will need to re-register their mobile's account from their desktop (see _Mobile and Pidgin_), wait at least 30 minutes and then open up WhatsApp on your mobile. WhatsApp will then ask you to re-register your account for your mobile. Doing this will populate the database located at `/var/mobile/Applications/{WhatsAppID}/Library/Caches/net.whatsapp.WhatsApp/Cache.db` and contain your password in plain text for a short period of time.
+Instead, iOS users will need to re-register their mobile's account from their desktop (see _Mobile and Pidgin_), wait at least 30 minutes and then open up WhatsApp on your mobile. WhatsApp will then ask you to re-register your account for your mobile. Doing this will populate the database located at `/var/mobile/Applications/{WhatsAppID}/Library/Caches/net.whatsapp.WhatsApp/Cache.db` which then will contain your password in plain text for a short period of time.
 
 If you're not sure about what your mobile's {WhatsAppID} is, you can use iFile on your jailbroken iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile is also capable of viewing SQLite databases, but the contents that iFile displays do not match the database file's actual contents (JSON data doesn't seem to be working in iFile yet). To view the database file's contents, you can use [SQLiteStudio](http://sqlitestudio.pl/).
 
