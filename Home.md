@@ -1,40 +1,69 @@
-Welcome to the whatsapp-purple wiki!
+Welcome to the whatsapp-purple Wiki!
 
-### Install instructions for pidgin
-**Windows users**
-An easy way to get the plugin working is downloading it from the nightly build repository:
-http://davidgf.net/nightly/whatsapp-purple/win32/last-whatsapp.dll
+# Installation instructions for Pidgin
 
-* Download the DLL and place it under pidgin's "plugins" folder. This path is something like "C:\Program files\Pidgin\plugins\".
+## Linux
+
+If you're using **Ubuntu**, you can install the package from our [official PPA](https://launchpad.net/~whatsapp-purple/+archive/ppa). If you need help with adding PPAs on Ubuntu in order to get a repository, please check [these instructions](https://help.launchpad.net/Packaging/PPA/InstallingSoftware).
+
+If you're using **Arch Linux**, there's also a package available in the AUR right [here](https://aur.archlinux.org/packages/purple-whatsapp-git).
+
+If you're looking for prebuilt binaries for other Linux distributions or you want to compile it yourself, check out the instructions currently available [over here](https://github.com/davidgfnet/whatsapp-purple).
+
+
+## Windows
+
+An easy way to get the plugin working is downloading a nightly build from [this repository](http://davidgf.net/nightly/whatsapp-purple/win32/last-whatsapp.dll).
+
+* Download `last-whatsapp.dll` from the above link and place it in Pidgin's `plugins` folder. Its location depends on where you've installed Pidgin and might look something like `C:\Program Files (x86)\Pidgin\plugins\`.
 * Start/Restart pidgin
-* Now goto accounts menu and create a new account, the WhatsApp protocol should be available.
+* You do **not** need to enable the plugin in Pidgin's plugin menu. You can just go ahead and create a new account in Pidgin – the WhatsApp protocol should be available.
 
-**Linux users**
-If you use Ubuntu you can install the package from the "official" repository at:
-https://launchpad.net/~whatsapp-purple/+archive/ppa
+# Login credentials
 
-In order to install the repository check these instructions: https://help.launchpad.net/Packaging/PPA/InstallingSoftware
+## Username
 
-### Whatsapp credentials (or, how do I get my user and password?)
-In order to get a whatsapp account you have many options.
+Your username is your phone number without your Country Code. Your Country Code usually starts with `00`or `+` followed by one to four digits depending on your country. If you don't know what your Country Code is, you can see a list [here](http://countrycode.org/).
 
-* Create a new account (with a fresh new telephone number)
-* Use a number which already has whatsapp
+For example, assume that your phone number is `+49123456789` (or: `0049123456789`). Then your WhatsApp username is `49123456789`.
 
-The first option is really easy and convenient, while the second one has some disadvantages. If you want to use whatsapp both with pidgin and cellphone client the process is more complicated.
+## Password
 
-**Use whatsapp both on your cell and on pidgin**
+If you plan to register an account for a brand new number, please skip over to _Setting up your account_. If you want to retrieve the password for an already registered WhatsApp account on your mobile, make sure to read this section as well as _Setting up your account_.
 
-If you want to use whatsapp on your cellphone and get the password for using with pidgin you should check MissVenom:
+### iOS
 
-https://github.com/shirioko/MissVenom
+Recent WhatsApp versions will generate a random password on the server-side. For a short (and yet unknown) period of time, WhatsApp will store this password on your mobile. If this period is exceeded, your password will only be stored in an encrypted format. 
 
-This tool is able to get your password during the registering process on your phone. Check the website for more information and instructions.
+As for iOS users, the encrypted file is located here: `/var/mobile/Applications/{WhatsAppID}/Library/pw.dat`. As of now (December 2013), there is no known method on how to decrypt this file to retrieve your password.
 
-**Use WhatsApp just on pidgin**
+Instead, iOS users will need to re-register their mobile's account from their desktop (see _Mobile and Pidgin_), wait at least 30 minutes and then open up WhatsApp on your mobile. WhatsApp will then ask you to re-register your account for your mobile. Doing this will populate the database located at `/var/mobile/Applications/{WhatsAppID}/Library/Caches/net.whatsapp.WhatsApp/Cache.db` and contain your password in plain text for a short period of time.
 
-In case you want to register a new phone, or get the password for an already existing one (and lose access on your phone) you can use a tool called WART.
+If you're not sure about what your mobile's {WhatsAppId} is, you can use iFile on your iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile also comes with a database viewer that allows you to view `Cache.db` directly from your mobile if jailbroken.
 
-https://github.com/shirioko/WART
+In order to retrieve your password from this database, view the table `cfurl_cache_receiver_data` and look at the last line of the file. You should see an entry that looks something like this:
 
-Just download the executable and follow the instructions on the website. It's really easy :)
+{"status":"ok","login":"000000000","pw":"[this-garbage-is-your-password]","type":"existing","expiration":4444444444.0,"kind":"paid","price":"0,89 \u20ac","cost":"0.89","currency":"EUR","price_expiration":1365571100}
+
+You can easily grab your password from this entry and use it for your desktop client (such as Pidgin). Make sure to backup your password since it is only available for an unknown period of time.
+
+### Android
+
+[Yet to be discovered.]
+
+# Setting up your account
+
+In order to get a WhatsApp account, there are two options:
+
+* Create a new account (with a brand new phone number)
+* Use a number which has already been used to log into WhatsApp
+
+The first option is really easy and convenient, while the second has some disadvantages. If you want to use WhatsApp with both Pidgin and your mobile client, the process is more complicated.
+
+## Pidgin only
+
+In case you want to register a new phone or get the password for an already existing one (and thus, lose access on your phone), you can use a tool called [WART](https://github.com/shirioko/WART). Just download the executable and follow the instructions on the website.
+
+## Mobile and Pidgin
+
+If you want to use WhatsApp on your mobile and retrieve the password for using it with a desktop client such as Pidgin, you should check out projects such as [MissVenom](https://github.com/shirioko/MissVenom) or [Yowsup](https://github.com/tgalal/yowsup). MissVenom is able to get your password during the registration process on your phone. Yowsup allows you to register WhatsApp accounts over your console, retrieve your password during this registration process and also login to your WhatsApp account from your console granting you simple communication features. Please check the corresponding websites for more information and instructions.
