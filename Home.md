@@ -15,7 +15,7 @@ https://launchpad.net/~whatsapp-purple/+archive/ppa
 
 In order to install the repository check these instructions: https://help.launchpad.net/Packaging/PPA/InstallingSoftware
 
-### Whatsapp credentials (or, haow do I get my user and password?)
+### Whatsapp credentials (or, how do I get my user and password?)
 In order to get a whatsapp account you have many options.
 
 * Create a new account (with a fresh new telephone number)
