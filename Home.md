@@ -42,11 +42,11 @@ As for iOS users, the encrypted file is located at `/var/mobile/Applications/{Wh
 
 Instead, iOS users will need to re-register their mobile's account from their desktop (see _Mobile and Pidgin_), wait at least 30 minutes and then open up WhatsApp on your mobile. WhatsApp will then ask you to re-register your account for your mobile. Doing this will populate the database located at `/var/mobile/Applications/{WhatsAppID}/Library/Caches/net.whatsapp.WhatsApp/Cache.db` which will then contain your password in plain text for a short period of time.
 
-If you're not sure about what your mobile's {WhatsAppID} is, you can use iFile on your jailbroken iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile is also capable of viewing SQLite databases, but the contents that iFile displays do not match the database file's actual contents (JSON data doesn't seem to be working in iFile yet). To view the database file's contents, you can use [SQLiteStudio](http://sqlitestudio.pl/).
+If you're not sure about what your mobile's {WhatsAppID} is, you can use iFile on your jailbroken iPhone and make it display the application names instead of the IDs by configuring iFile's options. iFile is also capable of viewing SQLite databases, but the contents that iFile displays do not match the database file's actual contents (JSON data doesn't seem to be working in iFile yet). In order to view the database file's contents, you can use [SQLiteStudio](http://sqlitestudio.pl/).
 
-You should as well make sure that you do not only copy `Cache.db` to your local machine, but also any other file that starts with this String (e.g. `Cache.db-shm` or `Cache.db-wal`), since these are complementary to `Cache.db` and will automatically be recognized and read by SQLiteStudio.
+You should as well make sure that you do not only copy `Cache.db` to your local machine, but also any other file that starts with this string (e.g. `Cache.db-shm` or `Cache.db-wal`), since these are complementary to `Cache.db` and will automatically be recognized and read by SQLiteStudio.
 
-In order to retrieve your password from this database, view the table `cfurl_cache_receiver_data` and look for a line whose contents look similar to the following:
+In order to retrieve your password from this database, view the table `cfurl_cache_receiver_data` and look for a row whose content looks similar to the following:
 
 {"status":"ok","login":"000000000","pw":"[this-garbage-is-your-password]","type":"existing","expiration":4444444444.0,"kind":"paid","price":"0,89 \u20ac","cost":"0.89","currency":"EUR","price_expiration":1365571100}
 
@@ -63,7 +63,7 @@ In order to get a WhatsApp account, there are two options:
 * Create a new account (with a brand new phone number)
 * Use a number which has already been used to log into WhatsApp
 
-The first option is really easy and convenient, while the second has some disadvantages. If you want to use WhatsApp with both Pidgin and your mobile client, the process is more complicated.
+The first option is really easy and convenient, while the second bears some disadvantages. If you want to use WhatsApp with both Pidgin and your mobile client, the process is more complicated.
 
 ## Pidgin only
 
