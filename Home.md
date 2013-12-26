@@ -23,9 +23,12 @@ An easy way to get the plugin working is downloading a nightly build from [this 
 
 ## Username
 
-Your username is your phone number without your Country Code. Your Country Code usually starts with `00`or `+` followed by one to four digits depending on your country. If you don't know what your Country Code is, you can see a list [here](http://countrycode.org/).
+Your username is your phone number including your Country Code, but without any leading zeros or `+`. If you don't know what your Country Code is, you can see a list [here](http://countrycode.org/).
 
-For example, assume that your phone number is `+49123456789` (or: `0049123456789`). Then your WhatsApp username is `49123456789`.
+### Example
+Phone number: `+49123456789` (or: `0049123456789`) 
+
+WhatsApp username: `49123456789`
 
 ## Password
 
