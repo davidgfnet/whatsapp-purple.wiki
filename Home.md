@@ -54,7 +54,7 @@ You can easily grab your password from this entry and use it for your desktop cl
 
 ### Android
 
-[Yet to be discovered.]
+For Android you can find instructions [here](https://github.com/WHAnonymous/Chat-API/wiki/Extracting-password-from-device#android)
 
 # Setting up your account
 
