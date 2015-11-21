@@ -7,4 +7,4 @@ Instead of writing an e-mail or opening a mischievous issue to leave my feedback
 ### People that say thanks:
 **Joe8 -** A very big cheers and thank you from Amsterdam!
 
-**Farzeen - ** Awesome work. Thank you from Kerala, India
+**Farzeen -** Awesome work. Thank you from Kerala, India
